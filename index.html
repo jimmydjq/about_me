@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030e26">
+  <meta name="description" content="Jiaqi “Jimmy” Dong | Urban Communication · Digital Health · Interactive Media Design">
+  <title>Jiaqi “Jimmy” Dong</title>
+  <script>
+    // Arm the opening before first paint. Never wait on the photo to enable navigation.
+    (() => {
+      if (location.hash && location.hash !== '#sky') return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try { if (localStorage.getItem('skyStill') === 'yes') return; } catch {}
+      const root = document.documentElement;
+      root.classList.add('dawn', 'sky-loading');
+      const enter = () => root.classList.remove('dawn');
+      const ready = () => {
+        root.classList.remove('sky-loading');
+        enter();
+      };
+      // On slow networks, show the text first and fade the sky in when it arrives.
+      setTimeout(enter, 650);
+      document.addEventListener('DOMContentLoaded', () => {
+        const image = document.querySelector('.scene img');
+        const reveal = () => requestAnimationFrame(() => requestAnimationFrame(ready));
+        if (image.complete) reveal();
+        else {
+          image.addEventListener('load', reveal, {once:true});
+          image.addEventListener('error', reveal, {once:true});
+        }
+      }, {once:true});
+    })();
+  </script>
+  <link rel="icon" href="assets/north.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="content.js" defer></script>
+  <script src="papers.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="comet.js" defer></script>
+  <script src="project-sky.js" defer></script>
+</head>
+<body>
+ <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M6 21V3h9l4 4v14zM14 3v5h5M9 12h7m-7 4h5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M7.2 12l-2.1 2.1a4 4 0 1 0 5.65 5.65l4.15-4.15a4 4 0 0 0 0-5.65M16.8 12l2.1-2.1a4 4 0 1 0-5.65-5.65L9.1 8.4a4 4 0 0 0 0 5.65"/></symbol>
+    <symbol id="shine" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0C13.1 10.6 13.4 10.9 24 12 13.4 13 13 13.4 12 24 11 13.4 10.6 13 0 12 10.6 10.9 10.9 10.6 12 0Z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 5 5M6.5 10h7M10 6.5v7"/></symbol>
+  </defs>
+ </svg>
+ <header class="bar" id="bar">
+   <a class="wordmark" href="#sky" data-label="home"><img width="165" height="59" src="assets/sign.svg" alt=""></a>
+   <nav id="inner-nav" data-label="menu"></nav>
+   <div class="bar-actions">
+    <div class="languages" role="group" aria-label="Language · 語言 · 语言">
+      <button lang="en" data-locale="en" title="English">EN</button>
+      <button lang="yue-Hant" data-locale="tc" title="繁體廣東話">繁</button>
+      <button lang="zh-Hans" data-locale="sc" title="简体中文">简</button>
+    </div>
+    <button class="menu" id="open-menu" aria-haspopup="dialog" aria-controls="sheet" data-label="menu"><i></i><i></i></button>
+   </div>
+ </header>
+ <main>
+  <section class="sky" id="sky" aria-labelledby="name">
+    <picture class="scene">
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/sky-vertical.webp">
+      <img src="assets/sky.webp" fetchpriority="high" alt="" draggable="false">
+    </picture>
+    <canvas id="stardust" aria-hidden="true"></canvas>
+    <div class="identity">
+      <h1 id="name" data-i="name">Jiaqi “Jimmy” Dong</h1>
+      <p class="fields" id="fields"><span>Urban Communication</span><i></i><span>Digital Health</span><i></i><span>Interactive Media Design</span></p>
+    </div>
+    <nav id="stars" class="star-map" data-label="map">
+      <svg id="lines" aria-hidden="true"></svg>
+    </nav>
+    <div class="sky-rail">
+      <a class="scroll-down" href="#about" data-label="explore"><span data-i="explore"></span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="m3 1 11 8L25 1"/></svg></a>
+      <button type="button" id="sound" aria-pressed="true" data-label="sound">
+       <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+       <span data-i="sound"></span><span class="sound-state" id="audio-state">ON</span>
+      </button>
+    </div>
+  </section>
+  <div class="stories">
+   <section class="page about" id="about">
+    <div class="gallery" role="group" data-label="about">
+      <button class="photo" id="photo" data-label="nextPhoto"></button>
+      <div class="photo-controls">
+        <span id="photo-tabs"></span>
+        <button id="play-photos" type="button" data-label="pausePhotos"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="introduction">
+      <h2 class="chapter" data-i="about"></h2>
+      <p data-i="bio1"></p><p data-i="bio2"></p><p data-i="bio3"></p>
+      <div class="about-actions">
+        <button class="text-action" data-open="cv"><svg class="icon"><use href="#book"/></svg><span data-i="cv"></span></button>
+        <a id="scholar" class="text-action" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#link"/></svg>Google Scholar</a>
+      </div>
+    </div>
+   </section>
+   <section class="page" id="research">
+    <div class="section-head"><h2 class="chapter" data-i="research"></h2>
+      <div class="filters" role="group" data-label="research">
+        <button data-filter="all" aria-pressed="true" data-i="all"></button>
+        <button data-filter="conference" aria-pressed="false" data-i="talks"></button>
+        <button data-filter="journal" aria-pressed="false" data-i="articles"></button>
+      </div>
+    </div>
+    <div id="papers"></div>
+   </section>
+   <section class="page" id="projects">
+     <div class="section-head"><h2 class="chapter" data-i="projects"></h2><span class="small" data-i="workIntro"></span></div>
+     <div class="atlas">
+       <canvas id="project-sky" aria-hidden="true"></canvas>
+       <div class="works" id="works"></div>
+     </div>
+   </section>
+   <section class="page" id="media">
+      <h2 class="chapter" data-i="media"></h2>
+      <div id="press"></div>
+   </section>
+   <section class="page contact" id="contact">
+     <img src="assets/art/dotted.webp" alt="" loading="lazy" width="164" height="163">
+     <div class="contact-text">
+      <h2 data-i="contact"></h2>
+      <div class="mail"><a id="email"></a><button data-label="copy" id="copy-mail"><svg class="icon"><use href="#copy"/></svg></button></div>
+      <div id="profiles"></div>
+     </div>
+   </section>
+   <footer><span>© 2026 Jiaqi Dong</span><a href="#sky"><svg class="icon"><use href="#shine"/></svg><span data-i="home"></span></a></footer>
+  </div>
+ </main>
+ <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-top"><h2 id="sheet-title"></h2><button id="close" data-label="close" autofocus><svg class="icon"><use href="#cross"/></svg></button></div>
+    <div id="sheet-body"></div>
+ </dialog>
+ <div id="cursor-layer" aria-hidden="true">
+   <svg class="wake" aria-hidden="true">
+     <path id="tail-haze"/><path id="tail-silk"/><path id="tail-thread"/><path id="tail-dust"/>
+   </svg>
+   <span id="comet" aria-hidden="true"><svg class="icon"><use href="#shine"/></svg><span data-i="viewWork"></span></span>
+ </div>
+ <div id="notice" role="status"></div>
+ <noscript>请启用 JavaScript 以浏览星图、研究和作品。Please enable JavaScript to explore this site.</noscript>
+</body>
+</html>
