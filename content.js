@@ -162,7 +162,7 @@ window.SITE = {
       url: 'https://mp.weixin.qq.com/s/y3UAARbFnqhEYngorP4hqw'
     },
     {
-      date: '2023.12.30',
+      date: '2023.12',
       title: "A SISU team researches and reports in Paris for exchanging ideas on the \"beauty\" concept",
       url: 'https://en.shisu.edu.cn/resources/features/sisu-team-researches-and-reports-in-Paris-exchanging-ideas-beauty-concept'
     },
