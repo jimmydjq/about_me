@@ -12,6 +12,9 @@
     const saved = localStorage.getItem('preferredLang');
     if (locales.includes(saved)) locale = locales.indexOf(saved);
   } catch {}
+  // A language-specific link opens once without changing a visitor's saved preference.
+  const requested = new URLSearchParams(location.search).get('lang');
+  if (locales.includes(requested)) locale = locales.indexOf(requested);
   const t = v => Array.isArray(v) ? v[locale] : v;
   const word = id => t(data.text[id]);
   const safe = raw => String(raw ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -70,11 +73,13 @@
     document.documentElement.lang = ['zh-Hans','yue-Hant-HK','en'][locale];
     document.body.dataset.language = locales[locale];
     document.title = word('name');
-    $('meta[name="description"]').content = word('name')+' | '+data.text.topics.map(t).join(' · ');
+    $('meta[name="description"]').content = word('name')+' | '+word('bio1').replace(/([。.]).*$/, '$1');
     $$('[data-locale]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.locale === locales[locale]));
     $$('[data-i]').forEach(n=>n.textContent = word(n.dataset.i));
     $$('[data-label]').forEach(n=>n.setAttribute('aria-label',word(n.dataset.label)));
-    $('#fields').innerHTML = data.text.topics.map(a=>'<span>'+text(a)+'</span>').join('<i></i>');
+    const slogan = word('slogan');
+    $$('#slogan span').forEach((part,i)=>part.textContent = slogan[i]);
+    $('#slogan').setAttribute('aria-label',slogan.join(locales[locale]==='en'?' ':'，'));
     $('#scholar').href = data.scholar;
     $('#email').textContent = data.email;
     $('#email').href = 'mailto:'+data.email;
@@ -102,6 +107,11 @@
     const storyIndex = $$('.press-item').indexOf(ref);
     locale = locales.indexOf(b.dataset.locale);
     try { localStorage.setItem('preferredLang',locales[locale]); } catch {}
+    if(locales.includes(requested)){
+      const url = new URL(location.href);
+      url.searchParams.set('lang',locales[locale]);
+      try { history.replaceState(history.state,'',url); } catch {}
+    }
     translate(true);
     if(ref && ref.id !== 'sky') {
       let next = ref;

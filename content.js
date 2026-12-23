@@ -13,10 +13,11 @@ window.SITE = {
   text: {
     name: ['董嘉骐','董嘉騏','Jiaqi “Jimmy” Dong'],
     otherName: ['Jiaqi “Jimmy” Dong','Jiaqi “Jimmy” Dong','董嘉骐'],
-    topics: [
-      ['城市传播','城市傳播','Urban Communication'],
-      ['数字健康','數碼健康','Digital Health'],
-      ['互动媒体设计','互動媒體設計','Interactive Media Design']
+    // 开屏标语的两部分在手机上分行。每种语言只显示对应的标语。
+    slogan: [
+      ['从传播洞察出发', '为真实生活而学习创造'],
+      ['從傳播洞察出發', '為真實生活而學習創造'],
+      ['See how we connect,', 'create what matters.']
     ],
     home: ['返回星空','返回星空','Back to the sky'],
     menu: ['导航','導覽','Menu'],
@@ -26,23 +27,18 @@ window.SITE = {
     about: ['关于我','關於我','About me'],
     research: ['学术研究','學術研究','Research'],
     projects: ['设计作品','設計作品','Projects'],
-    media: ['相关报道','相關報道','Related coverage'],
+    media: ['相关报道','相關報道','In the media'],
     contact: ['联系我','聯絡我','Contact'],
     cv: ['学术简历','學術簡歷','Academic CV'],
     bio1: [
-      "您好！我是一名学术学位硕士学生，以跨学科视角探索城市空间与数字健康，强调以人本设计理念驱动的传播洞察，以及数媒实践如何影响当代城市的社会体验。",
-      "您好！我係一名研究型碩士學生，以跨學科視角探索城市空間同數碼健康議題，強調以人本設計理念驅動嘅傳播洞察，以及數碼媒體實踐如何影響當代城市嘅社會體驗。",
-      "Hello! I am a researcher and storyteller passionate about exploring how media technologies shape urban life and health communication. With interdisciplinary training in journalism, communication, design, and management, I am particularly interested in human-centered approaches to interactive media design and how communicative practices influence social experience in contemporary cities."
+      "我是一名学术学位硕士学生，研究兴趣聚焦城市传播、数字健康和互动媒体设计。我的研究立足实证取向，关注社会实践中产生的真实数据与经验材料，强调传播学既是一门贯穿多个研究领域的横向学科，也是一门与现实社会密切相连、需要在具体问题研究与理论建构之间不断对话的实践学科。",
+      "我是一名研究型碩士學生，研究興趣聚焦於城市傳播、數碼健康和互動媒體設計。我嘅研究立足於實證取向，關注喺社會實踐之中產生嘅真實數據同經驗材料，並強調傳播學既係一門貫穿多個研究領域嘅橫向學科，同時亦係一門同現實社會密切相連、需要喺具體問題研究同理論建構之間不斷對話嘅實踐學科。",
+      "I am a research master’s student, focusing on urban communication, digital health, and interactive media design. My work bridges urban communication and digital health, examining how media systems, interfaces, and narratives mediate spatial perception, trust, and interaction. I ground my research in empirical inquiry, drawing on real-world social data to understand communication as a field that spans disciplines while remaining closely connected to lived social realities—where theory and practice continually inform one another."
     ],
     bio2: [
-      "我的研究立足实证取向，关注社会实践中产生的真实数据与经验材料，强调传播学既是一门贯穿多个研究领域的横向学科，也是一门与现实社会密切相连、需要在具体问题研究与理论建构之间不断对话的实践学科。",
-      "我嘅研究立足於實證取向，關注喺社會實踐之中產生嘅真實數據同經驗材料，並強調傳播學既係一門貫穿多個研究領域嘅橫向學科，同時亦係一門同現實社會密切相連、需要喺具體問題研究同理論建構之間不斷對話嘅實踐學科。",
-      "My work bridges urban communication and digital health, examining how media systems, interfaces, and narratives mediate spatial perception, trust, and interaction. I ground my research in empirical inquiry, drawing on real-world social data to understand communication as a field that spans disciplines while remaining closely connected to lived social realities—where theory and practice continually inform one another."
-    ],
-    bio3: [
-      "我主要用定量方法检验假设、验证模型，也尝试借助人工智能分析定性资料。我希望进一步运用计算社会科学方法和眼动追踪技术，研究人们如何与数字媒介互动。近期，我关注香港“全民AI”普惠计划，并由此思考如何借助人工智能提升全民健康素养。此外，我也关注传播与联合国可持续发展目标相关的议题。",
-      "我主要以定量方法檢驗假設、驗證模型，也嘗試借助人工智能分析定性資料。我希望進一步運用計算社會科學方法和眼動追蹤技術，研究人們如何與數碼媒體互動。近期，我關注香港「全民AI」普惠計劃，並由此思考如何借助人工智能提升全民健康素養。此外，我也關注傳播與聯合國可持續發展目標相關的議題。",
-      "I use quantitative methods to test hypotheses and validate models, and I am exploring how AI can support qualitative analysis. I hope to use computational social science methods and eye tracking to study how people interact with digital media. I have been following Hong Kong’s “AI for All” Inclusive Programme, which has prompted me to consider how wider access to AI could improve health literacy for everyone. I am also interested in the relationship between communication and the UN Sustainable Development Goals."
+      "我结合定量研究与设计研究，探讨人们如何与数字媒介互动。我运用定量方法分析媒介使用的规律及其影响因素。在设计研究中，我通过用户研究理解人们在具体情境中的需求，也将设计本身作为研究方法，在原型的构建与迭代中考察交互方式如何影响用户体验。我还尝试借助人工智能开展定性分析，并希望进一步运用计算社会科学方法和眼动追踪技术。近期，我关注香港“全民AI”普惠计划，并由此思考如何借助人工智能提升全民健康素养。此外，我也关注传播与联合国可持续发展目标相关的议题。",
+      "我結合定量研究與設計研究，探討人們如何與數碼媒體互動。我運用定量方法分析媒體使用的規律及其影響因素。在設計研究中，我透過用戶研究了解人們在具體情境中的需要，亦將設計本身視為研究方法，在製作和改良原型的過程中，探討互動方式如何影響用戶體驗。我也嘗試借助人工智能進行質性分析，並希望進一步運用計算社會科學方法和眼動追蹤技術。近期，我關注香港「全民AI」普惠計劃，並由此思考如何借助人工智能提升全民健康素養。此外，我也關注傳播與聯合國可持續發展目標相關的議題。",
+      "I combine quantitative research and design research to study how people interact with digital media. I use quantitative methods to identify patterns in media use and examine what shapes them. User research helps me understand people’s needs in context. Drawing on Research through Design, I build and refine prototypes to examine how different forms of interaction shape user experience. I am also exploring how AI can support qualitative analysis and hope to extend this work using methods from computational social science and eye tracking. I have been following Hong Kong’s “AI for All” Inclusive Programme, which has prompted me to consider how wider access to AI could improve health literacy for everyone. I am also interested in the relationship between communication and the UN Sustainable Development Goals."
     ],
     all: ['全部','全部','All'],
     articles: ['期刊与集刊论文','期刊及集刊論文','Articles'],
@@ -141,6 +137,11 @@ window.SITE = {
 
   // 只填日期、三语短标题和原文链接。日期可留空，无日期的内容排在最后。
   press: [
+    {
+      date: '2026.12',
+      title: ['世界华人华侨人机交互协会 ICHEC 2026 程序委员会审稿人致谢名单', '世界華人華僑人機交互協會 ICHEC 2026 程序委員會審稿人致謝名單', 'International Chinese Association of Computer Human Interaction · ICHEC 2026 Program Committee Reviewer Acknowledgements'],
+      url: 'https://www.ichec2026.com/en/committees/#:~:text=Jiaqi%20Jimmy%20Dong'
+    },
     {
       date: '2026.12',
       title: ["“明辨·向善：以传播之问启发智能创新”学术角回顾", "「明辨·向善：以傳播之問啟發智能創新」學術角回顧", "Academic Corner recap on “Discernment and the Common Good: How Communication Research Inspires AI Innovation”"],

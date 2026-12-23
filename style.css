@@ -39,7 +39,7 @@ section:focus{outline:0}
 .languages button::after{content:"";position:absolute;bottom:3px;width:15px;left:calc(50% - 7.5px);height:1px;background:#fff;transform:scaleX(0);transition:transform .3s}
 .languages [aria-pressed=true],.languages button:hover{color:white;font-weight:500;text-shadow:0 0 12px #d6f5ffb0}
 .languages [aria-pressed=true]::after{transform:scaleX(1)}
-/* Only the central name uses Thin on the opening sky. */
+/* The opening controls keep the same Light weight in all three languages. */
 .sky,.bar:not(.inside) .languages button{font-weight:300}
 .bar:not(.inside) .languages button{color:#f7fbff;text-shadow:0 1px 5px #020f32}
 .bar:not(.inside) .languages [aria-pressed=true]{text-shadow:0 0 10px #e2f7ff}
@@ -60,30 +60,53 @@ section:focus{outline:0}
 .scene img{object-fit:cover;object-position:50% 82%;filter:saturate(var(--sky-saturation)) brightness(var(--sky-brightness))}
 .scene::after{content:"";background:linear-gradient(to bottom,rgba(1,7,29,.2),transparent 19%, transparent 80%,rgba(1,7,18,.14) 89%,rgba(1,8,21,.72) 100%),radial-gradient(ellipse at 50% 32%,#00143a32,transparent 45%)}
 #stardust{z-index:-1}
-/* Dawn: the landscape, name and navigation enter in succession. */
+/* Dawn: the landscape, motto and navigation enter in succession. */
 @media(prefers-reduced-motion:no-preference){
   body:not(.still) .scene{transition:opacity 1.65s cubic-bezier(.22,.45,.23,1)}
   body:not(.still) #stardust{transition:opacity 1.25s ease-out .12s}
-  body:not(.still) #name{transition:opacity 1.08s ease-out .24s}
-  body:not(.still) #fields{transition:opacity .98s ease-out .39s}
+  body:not(.still) #slogan{transition:opacity 1.08s ease-out .24s}
   body:not(.still) :is(.wordmark,.bar-actions,.sky-rail){transition:opacity .86s ease-out .46s}
   body:not(.still) #stars{transition:opacity 1s ease-out .58s}
   .sky-loading body:not(.still) .scene,
-  .dawn body:not(.still) :is(#stardust,#name,#fields,.wordmark,.bar-actions,.sky-rail,#stars){
+  .dawn body:not(.still) :is(#stardust,#slogan,.wordmark,.bar-actions,.sky-rail,#stars){
     opacity:0;transition:none
   }
   body:not(.still) :is(.star-map,.sky-rail):focus-within,
   body:not(.still) .bar:focus-within :is(.bar-actions,.wordmark){opacity:1!important;transition:none!important}
 }
-.identity{position:absolute;left:50%;top:31.5%;transform:translate(-50%,-50%);width:94%;text-align:center;pointer-events:none;text-shadow:0 2px 22px #092a65,0 0 38px #1f75d36b}
-h1{font-size:clamp(3.65rem,min(6.1vw,9.3svh),7.3rem);line-height:1.2;font-weight:200;letter-spacing:.31em;padding-left:.31em;white-space:nowrap}
-.fields{display:flex;align-items:center;justify-content:center;gap:1.1em;letter-spacing:.19em;padding-left:.19em;margin-top:clamp(19px,3.2svh,38px);font-size:clamp(1rem,1.21vw,1.42rem);line-height:1.45;color:#f8fcff;text-shadow:0 1px 6px #011c4c,0 0 20px #001d49}
-.fields i{border-radius:50%;display:block;width:3px;height:3px;background:#e7f6ff;box-shadow:0 0 6px #ceebff}
-[data-language=en] .fields{letter-spacing:.048em;flex-wrap:wrap;gap:.32em .95em;padding-left:.048em}
-[data-language=en] .fields span:last-child{flex-basis:100%}
-[data-language=en] .fields i:last-of-type{display:none}
-.fields span{white-space:nowrap}
-[data-language=en] h1{font-size:clamp(2.8rem,min(5.1vw,8svh),6.5rem);letter-spacing:.045em;padding-left:.045em}
+/* Let the two thoughts share a line on wide screens and break at the pause on phones. */
+.identity{
+  position:absolute;left:50%;top:28.7%;transform:translate(-50%,-50%);width:96%;
+  text-align:center;pointer-events:none;color:#f7fbff;
+  text-shadow:0 1px 10px #001333b3,0 0 28px #246dba68;
+}
+#slogan{
+  font-family:PuHui,StarlightThin,'PingFang SC','PingFang HK',sans-serif;
+  display:flex;align-items:baseline;justify-content:center;column-gap:.88em;
+  font-size:clamp(1.45rem,min(2.8vw,5.3svh),4.4rem);
+  letter-spacing:.15em;padding-left:.15em;font-weight:200;line-height:1.48;
+}
+#slogan span{white-space:nowrap}
+[data-language=en] #slogan{
+  font-size:clamp(1.35rem,min(3.15vw,5.8svh),4.75rem);
+  column-gap:.38em;letter-spacing:.027em;padding-left:.027em;
+}
+
+@media(max-aspect-ratio:4/5), (max-width:700px) and (orientation:portrait){
+  .identity{top:25.6%}
+  #slogan{flex-direction:column;align-items:center;row-gap:.2em;font-size:clamp(1.35rem,5.95vw,2.8rem);letter-spacing:.13em;padding-left:.13em}
+  [data-language=en] #slogan{font-size:clamp(1.4rem,6.75vw,3rem);row-gap:.06em}
+}
+@media(max-height:680px) and (orientation:portrait){
+  .identity{top:26.5%}
+  #slogan{font-size:min(5.7vw,3.75svh);line-height:1.4;row-gap:.09em}
+  [data-language=en] #slogan{font-size:min(6.9vw,4.65svh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .identity{top:26.2%}
+  #slogan{font-size:min(3.45vw,5.5svh);line-height:1.25}
+  [data-language=en] #slogan{font-size:min(3.89vw,6.6svh)}
+}
 .star-map{z-index:2}
 #lines path{fill:none;stroke:#d1eeff;stroke-width:.95;stroke-linejoin:round;stroke-linecap:round;opacity:.53;transition:stroke-opacity .4s,opacity .4s}
 #lines path.branch{opacity:.32;stroke-width:.85}
@@ -208,6 +231,7 @@ h2.chapter,.contact h2{font-size:clamp(1.9rem,3.05vw,2.65rem);letter-spacing:.10
 .paper,.press-item{border-top:1px solid var(--rule)}
 .paper{display:grid;grid-template-columns:5.3rem minmax(0,1fr);gap:1rem;padding:1.5rem 0}
 .paper time,.press-item time{color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.press-item .headline{font-family:PuHui,'PingFang SC','PingFang HK','Microsoft YaHei',ReportFallback,sans-serif}
 .paper-title,.headline{font-size:1.14rem;line-height:1.62;font-weight:300}
 .paper-title{margin:.3em 0 .36em;letter-spacing:.01em}
 .byline,.venue,.paper-meta{font-size:1rem;color:var(--muted);line-height:1.65}
@@ -270,7 +294,6 @@ dialog.menu .text-action{margin-right:1.45em}
 #notice.on{opacity:1;transform:translate(-50%,0)}
 @media(min-aspect-ratio:2/1){
   .scene img{object-fit:fill}
-  .identity{top:31%}
   .sky-rail{bottom:2.45svh}
 }
 @media(max-width:1080px){
@@ -280,10 +303,6 @@ dialog.menu .text-action{margin-right:1.45em}
 }
 @media(max-aspect-ratio:4/5){
  .scene img{object-position:50% 95%}
- .identity{top:29%}
- h1{font-size:clamp(3.5rem,9.5vw,5.2rem)}
- .fields{margin-top:2.45svh}
- [data-language=en] h1{font-size:7.7vw}
 }
 @media(max-width:800px){
  .about{grid-template-columns:1fr;gap:1.75rem}
@@ -299,8 +318,6 @@ dialog.menu .text-action{margin-right:1.45em}
  .press-item{grid-template-columns:6.6rem minmax(0,1fr);gap:1rem}
  .small{display:none}
  .star{font-size:1.02rem}
- .fields{letter-spacing:.12em;gap:.85em}
- [data-language=en] .fields{letter-spacing:.018em}
  .sky-rail{font-size:.88rem}
 }
 @media(max-width:640px){
@@ -313,11 +330,6 @@ dialog.menu .text-action{margin-right:1.45em}
  .menu{margin-right:-10px;gap:6px}
  .menu::before{left:-9px;height:15px}
  .menu i{width:22px}
- .identity{top:26%}
- h1{font-size:clamp(2.85rem,13.4vw,4.6rem);letter-spacing:.26em;padding-left:.26em}
- .fields{font-size:clamp(.86rem,3.55vw,1.04rem);letter-spacing:.065em;gap:.78em;padding-left:.065em;margin-top:2.6svh}
- [data-language=en] h1{font-size:8.15vw;letter-spacing:.025em}
- [data-language=en] .fields{gap:.32em .6em;font-size:clamp(.84rem,3.8vw,1rem);max-width:24rem;margin-inline:auto;line-height:1.42}
  .star{font-size:clamp(.9rem,3.95vw,1.06rem);letter-spacing:.08em;padding:0 3px 8px}
  [data-language=en] .star{letter-spacing:.01em}
  .beacon::before{width:30px;height:30px}
@@ -365,9 +377,6 @@ dialog.menu .text-action{margin-right:1.45em}
 }
 @media(max-height:690px) and (min-width:641px){
  .sky{min-height:460px}
- .identity{top:31%}
- h1{font-size:clamp(2.6rem,8.25svh,3.45rem)}
- .fields{margin-top:2.1svh;font-size:.97rem}
  .sky-rail{bottom:1.5svh}
  .star-name{margin-top:0}
 }
@@ -375,9 +384,6 @@ dialog.menu .text-action{margin-right:1.45em}
  :root{--bar:54px}
  .sky{height:max(100svh,355px);min-height:0}
  .scene img{object-fit:fill}
- .identity{top:28%}
- h1,[data-language=en] h1{font-size:2.1rem}
- .fields,[data-language=en] .fields{font-size:.86rem;margin-top:8px}
  .wordmark{width:91px}
  .star{font-size:.89rem}
  .star-name{margin-top:-7px}
@@ -392,22 +398,13 @@ dialog.menu .text-action{margin-right:1.45em}
 }
 
 @media(max-width:640px) and (max-height:680px) and (orientation:portrait){
- .identity{top:27%}
- h1{font-size:2.75rem}
- .fields{margin-top:12px}
- [data-language=en] .fields{margin-top:9px;line-height:1.24}
  .sky-rail{bottom:3px}
  .scroll-down{gap:2px}
  .scene img{object-position:50% 100%}
 }
-@media(max-width:640px) and (orientation:landscape){
- .identity{top:26%}
- [data-language=en] .fields{display:flex;line-height:1.23;row-gap:.17em}
-}
 @media(max-width:375px){
  .sky-rail{font-size:.85rem}
  .scroll-down span{display:none}
- .fields{letter-spacing:0;gap:.55em;padding:0}
  .bar-actions{gap:14px}
  .languages button{width:1.93rem}
  .menu::before{display:none}
