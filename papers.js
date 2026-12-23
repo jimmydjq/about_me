@@ -5,7 +5,7 @@ window.PAPERS = [
   {
     kind: 'journal',
     year: '2026',
-    authors: ['董嘉骐，侯微', '董嘉騏，侯微', 'Dong, J., & Hou, W.'],
+    authors: ['董嘉骐，侯微*', '董嘉騏，侯微*', 'Dong, J., & Hou, W.*'],
     title: [
       '计算诗学、数据权力与用户展演：小红书“年度诗篇”中的AIGC情感营销',
       '計算詩學、數據權力與用戶展演：小紅書「年度詩篇」中的AIGC情感營銷',
