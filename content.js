@@ -57,6 +57,7 @@ window.SITE = {
     pausePhotos: ['暂停自动播放','暫停自動播放','Pause slideshow'],
     viewWork: ['查看作品','查看作品','View project'],
     workIntro: ['从传播洞察到设计介入','從傳播洞察到設計介入','From communication research to design'],
+    relatedResearch: ['相关研究','相關研究','Related research'],
     workDetail: ['查看设计原页','查看設計原頁','View portfolio page'],
     nextWork: ['下一件作品','下一件作品','Next project'],
     copy: ['复制邮箱','複製電郵地址','Copy email address'],

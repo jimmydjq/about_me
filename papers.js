@@ -1,6 +1,7 @@
 // 网页先列代表性会议报告，再列期刊与集刊论文。各组按时间倒序，同一时间保留这里的顺序。
 // 三项依次为简体中文、繁体中文、英文。英文报告在各语言页面保留原文。
 // year 是收录或报告年份。sortDate 可填会议开始日或出版日（YYYY-MM-DD），仅用于排序。url 指向简历提供的公开版本。
+// projectCitation 将英文会议报告显示在指定作品简介后，复用作者、年份、题名、会场和链接。
 window.PAPERS = [
   {
     kind: 'journal',
@@ -78,6 +79,7 @@ window.PAPERS = [
     kind: 'conference',
     year: '2026',
     sortDate: '2026-05-16',
+    projectCitation: {project: 'mindgate', showAward: true},
     authors: Array(3).fill('Dong, J.'),
     title: Array(3).fill('Interactional Silence and Aesthetic Trust: AI-Mediated Emotional Support for Health Anxiety in a Super-App Ecosystem'),
     venue: Array(3).fill('Asia-Pacific Communication Forum 2026 (APCF2026), Macau'),
@@ -88,6 +90,10 @@ window.PAPERS = [
     kind: 'conference',
     year: '2026',
     sortDate: '2026-03-27',
+    projectCitation: {
+      project: 'mindgate', preprint: 'SSRN 6710746', status: 'full manuscript under review',
+      venuePrefix: 'the ', linkText: 'http://dx.doi.org/10.2139/ssrn.6710746'
+    },
     authors: Array(3).fill('Dong, J. J. & Hou, W.*'),
     title: Array(3).fill('From Appraisal to Reliance: Unpacking the Mediating Mechanisms and Conditional Effects of Health Beliefs in General-Purpose AI Health Consultations'),
     venue: Array(3).fill('2026 Symposium on Emerging Media for Communicating SDGs (EMCSDGs 2026), Hong Kong'),

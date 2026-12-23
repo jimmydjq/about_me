@@ -3,7 +3,7 @@
   'use strict';
   const $ = sel => document.querySelector(sel);
   const $$ = sel => [...document.querySelectorAll(sel)];
-  const sections = ['about', 'research', 'projects', 'media', 'contact'];
+  const sections = $$('.stories > .page').map(section => section.id);
   const locales = ['sc', 'tc', 'en'];
   const data = window.SITE;
   const sheet = $('#sheet');
@@ -64,7 +64,7 @@
   }).sort((a,b)=>b.sortKey.localeCompare(a.sortKey));
   const gallery = window.createGallery(data.photos,t,word);
   const portfolio = window.createPortfolio({
-    projects:data.projects, word,t,text,safe,icon,
+    projects:data.projects, papers:window.PAPERS, word,t,text,safe,icon,byline,link,
     openProject:index=>showSheet('project',index)
   });
 

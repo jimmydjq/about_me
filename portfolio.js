@@ -1,5 +1,5 @@
 /* Map the four projects to three design fields. Only the labels are translated. */
-window.createPortfolio = ({projects, word, t, text, safe, icon, openProject}) => {
+window.createPortfolio = ({projects, papers, word, t, text, safe, icon, byline, link, openProject}) => {
   const root = document.getElementById('works');
   const img = (file,cls) => '<img alt="" draggable="false" loading="lazy" src="assets/art/'+safe(file)+'.webp" class="'+cls+'">';
   const directions = ['interaction','systems','service'];
@@ -118,10 +118,31 @@ window.createPortfolio = ({projects, word, t, text, safe, icon, openProject}) =>
     return '<div class="video-block"><iframe width="910" height="512" src="https://www.youtube.com/embed/'+id+'" title="'+safe(p.videoTitle)+'" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'+
       '<a class="text-action" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+id+'">'+icon('link')+word('watch')+'</a></div>';
   }
+  function relatedResearch(project){
+    const entries = papers.filter(p => p.projectCitation?.project === project.id);
+    if(!entries.length)return '';
+    const items = entries.map(p => {
+      const ref = p.projectCitation;
+      // Follow the English CV, with the conference name in italics and the city in roman type.
+      const venue = t(p.venue);
+      const split = venue.lastIndexOf(', ');
+      const meeting = (ref.venuePrefix || '') + (split < 0 ? venue : venue.slice(0,split));
+      const city = split < 0 ? '' : venue.slice(split);
+      const award = ref.showAward ? '<span class="citation-award">'+text(p.note)+'</span>; ' : '';
+      const preprint = ref.preprint ? 'Available at <em>'+safe(ref.preprint)+'</em>; ' : '';
+      const status = ref.status ? safe(ref.status)+'; ' : '';
+      const doi = p.url ? ' '+link(p.url,text(ref.linkText || p.url),'citation-link')+'.' : '';
+      return '<li>'+byline(p.authors)+' ('+text(p.year)+'). '+text(p.title)+'. '+
+        award+preprint+status+'presented at <em>'+safe(meeting)+'</em>'+safe(city)+'.'+doi+'</li>';
+    }).join('');
+    return '<section class="project-research" aria-labelledby="related-heading">'+
+      '<h3 id="related-heading">'+text(word('relatedResearch'))+'</h3>'+
+      '<ul lang="en" role="list">'+items+'</ul></section>';
+  }
   function detail(index){
     const p=projects[index];
     return '<div class="project-intro"><p class="lead">'+text(p.lead)+'</p><p>'+text(p.body)+'</p></div>'+
-      pages(p)+video(p)+
+      relatedResearch(p)+pages(p)+video(p)+
       '<button class="text-action" id="next-work">'+word('nextWork')+' · '+text(projects[(index+1)%projects.length].title)+'</button>';
   }
   return {render,detail};
